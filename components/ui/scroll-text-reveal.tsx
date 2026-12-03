@@ -78,6 +78,7 @@ export function ScrollTextReveal({
           const windowHeight = window.innerHeight;
 
           if (sticky) {
+<<<<<<< Updated upstream
             const totalDistance = rect.height - windowHeight;
             // Begin the reveal slightly early as the section enters the viewport
             const scrolled = -rect.top + windowHeight * 0.38;
@@ -87,6 +88,19 @@ export function ScrollTextReveal({
             // Calibrated scroll window so words reveal progressively in this exact space
             const startReveal = windowHeight * 0.65;
             const endReveal = windowHeight * 0.04;
+=======
+            const totalDistance = Math.max(1, rect.height - windowHeight);
+            // Lead-in so words start illuminating as section scrolls into the viewport
+            // (eliminates the long dead delay before rect.top reaches 0)
+            const leadIn = windowHeight * 0.35;
+            const currentScrolled = -rect.top + leadIn;
+            const effectiveTrack = totalDistance + leadIn;
+            const raw = effectiveTrack > 0 ? currentScrolled / effectiveTrack : 0;
+            setProgress(Math.min(1, Math.max(0, raw)));
+          } else {
+            const startReveal = windowHeight * 0.90;
+            const endReveal = windowHeight * 0.25;
+>>>>>>> Stashed changes
             const currentY = rect.top;
             const raw = (startReveal - currentY) / (startReveal - endReveal);
             setProgress(Math.min(1, Math.max(0, raw)));
@@ -112,20 +126,34 @@ export function ScrollTextReveal({
     <div
       ref={containerRef}
       className={cn(
+<<<<<<< Updated upstream
         "relative w-full",
         sticky ? "h-[160vh] sm:h-[175vh]" : "pt-20 sm:pt-24 pb-10 sm:pb-12"
+=======
+        "relative w-full max-w-full overflow-x-clip",
+        sticky ? "h-[125vh] sm:h-[135vh]" : "py-14 sm:py-20"
+>>>>>>> Stashed changes
       )}
     >
       <div
         className={cn(
+<<<<<<< Updated upstream
           "w-full flex flex-col justify-center px-6 sm:px-12 md:px-16",
+=======
+          "w-full flex flex-col justify-center px-4 sm:px-12 md:px-16",
+>>>>>>> Stashed changes
           sticky ? "sticky top-0 h-screen" : ""
         )}
       >
         <div className="max-w-4xl lg:max-w-5xl mx-auto w-full text-left">
           {eyebrow && (
+<<<<<<< Updated upstream
             <div className="mb-6 sm:mb-10">
               <span className="text-xs sm:text-[13px] font-sans font-bold uppercase tracking-[0.24em] text-white select-none">
+=======
+            <div className="mb-4 sm:mb-8">
+              <span className="text-[11px] sm:text-[13px] font-sans font-bold uppercase tracking-[0.24em] text-white select-none">
+>>>>>>> Stashed changes
                 {eyebrow}
               </span>
             </div>
@@ -142,7 +170,11 @@ export function ScrollTextReveal({
               <p
                 aria-hidden="true"
                 className={cn(
+<<<<<<< Updated upstream
                   "absolute inset-0 pointer-events-none font-sans font-bold text-3xl sm:text-5xl md:text-[54px] lg:text-[60px] leading-[1.22] sm:leading-[1.16] tracking-[-0.03em] select-none text-left text-white transition-opacity duration-200",
+=======
+                  "absolute inset-0 pointer-events-none font-sans font-bold text-2xl sm:text-4xl md:text-[54px] lg:text-[60px] leading-[1.26] sm:leading-[1.16] tracking-[-0.03em] select-none text-left text-white transition-opacity duration-200",
+>>>>>>> Stashed changes
                   className
                 )}
                 style={{
@@ -164,15 +196,25 @@ export function ScrollTextReveal({
             {/* Base Scroll Scrub Layer: Muted (0.18) -> Solid White (1.0) */}
             <p
               className={cn(
+<<<<<<< Updated upstream
                 "font-sans font-bold text-3xl sm:text-5xl md:text-[54px] lg:text-[60px] leading-[1.22] sm:leading-[1.16] tracking-[-0.03em] select-none text-left",
+=======
+                "font-sans font-bold text-2xl sm:text-4xl md:text-[54px] lg:text-[60px] leading-[1.26] sm:leading-[1.16] tracking-[-0.03em] select-none text-left",
+>>>>>>> Stashed changes
                 className
               )}
             >
               {words.map((word, index) => {
                 const totalWords = words.length;
+<<<<<<< Updated upstream
                 // Progressive word-by-word reveal calibrated across the scroll space
                 const start = (index / totalWords) * 0.90;
                 const end = start + 1.25 / totalWords;
+=======
+                // Reveal window sweeps across [0 .. 0.80] so all words are lit smoothly before unpinning
+                const start = (index / totalWords) * 0.80;
+                const end = start + 1.4 / totalWords;
+>>>>>>> Stashed changes
                 const wordProgress = Math.min(
                   1,
                   Math.max(0, (progress - start) / (end - start))
@@ -185,7 +227,11 @@ export function ScrollTextReveal({
                 return (
                   <span
                     key={`${word}-${index}`}
+<<<<<<< Updated upstream
                     className="inline-block mr-[0.24em] transition-colors duration-200 ease-out will-change-[color]"
+=======
+                    className="inline-block mr-[0.24em] transition-[color,text-shadow] duration-75 ease-out will-change-[color]"
+>>>>>>> Stashed changes
                     style={{
                       color: `rgba(255, 255, 255, ${alpha.toFixed(3)})`,
                       textShadow:
@@ -203,8 +249,13 @@ export function ScrollTextReveal({
             </p>
           </div>
 
+<<<<<<< Updated upstream
           {scrollHint && (
             <div className="mt-8 sm:mt-10 flex items-center gap-4">
+=======
+          {sticky && (
+            <div className="mt-8 sm:mt-12 flex items-center gap-4">
+>>>>>>> Stashed changes
               <div className="w-28 sm:w-36 h-[2px] bg-white/10 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-white transition-all duration-75 ease-out shadow-[0_0_8px_rgba(255,255,255,0.7)]"

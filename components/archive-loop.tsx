@@ -1118,7 +1118,7 @@ export function ArchiveLoop() {
       id="archive"
       ref={containerRef}
       aria-label={ARCHIVE_LOOP_CONTENT.ariaLabel}
-      className="relative w-full h-[78vh] sm:h-[88vh] min-h-[520px] max-h-[860px] overflow-hidden border-t border-white/[0.06] bg-transparent select-none"
+      className="relative w-full max-w-full h-[65vh] sm:h-[88vh] min-h-[420px] sm:min-h-[520px] max-h-[860px] overflow-hidden border-t border-white/[0.06] bg-transparent select-none"
     >
       <canvas
         ref={canvasRef}

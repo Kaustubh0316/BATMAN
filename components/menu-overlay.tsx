@@ -39,7 +39,7 @@ export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Navigation Menu"
-      className="fixed inset-0 z-50 flex flex-col justify-between bg-[#050505]/98 backdrop-blur-2xl px-6 py-8 md:px-16 md:py-12 animate-in fade-in duration-300"
+      className="fixed inset-0 z-50 flex flex-col justify-between bg-[#050505]/98 backdrop-blur-2xl px-5 py-6 sm:px-8 sm:py-8 md:px-16 md:py-12 animate-in fade-in duration-300 overflow-y-auto max-w-full"
     >
       {/* Background ambient aura */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
@@ -60,7 +60,7 @@ export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
         <button
           onClick={onClose}
           aria-label={NAVIGATION_CONTENT.closeMenuAriaLabel}
-          className="group flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-xs uppercase tracking-[0.2em] text-[#f4f4f2] transition-all duration-300 hover:border-[#d9b97a] hover:bg-[#d9b97a]/10"
+          className="group flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 sm:px-4 py-2 text-xs uppercase tracking-[0.2em] text-[#f4f4f2] transition-all duration-300 hover:border-[#d9b97a] hover:bg-[#d9b97a]/10"
         >
           <span className="hidden sm:inline text-[#8a8a86] group-hover:text-white">
             {NAVIGATION_CONTENT.closeButtonText}
@@ -70,8 +70,8 @@ export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
       </div>
 
       {/* Main Nav Links */}
-      <nav className="relative z-10 my-auto py-8">
-        <ul className="flex flex-col gap-4 md:gap-6">
+      <nav className="relative z-10 my-auto py-6 sm:py-8">
+        <ul className="flex flex-col gap-3 sm:gap-4 md:gap-6">
           {NAV_LINKS.map((link, idx) => (
             <li
               key={link.name}
@@ -83,17 +83,17 @@ export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
               <Link
                 href={link.href}
                 onClick={onClose}
-                className="group flex items-baseline justify-between border-b border-white/[0.05] pb-3 md:pb-4 transition-colors duration-300"
+                className="group flex items-baseline justify-between border-b border-white/[0.05] pb-2.5 sm:pb-3 md:pb-4 transition-colors duration-300"
               >
-                <div className="flex items-baseline gap-4 md:gap-8">
+                <div className="flex items-baseline gap-3 sm:gap-4 md:gap-8">
                   <span className="font-sans text-xs md:text-sm text-[#8a8a86] group-hover:text-[#d9b97a] transition-colors">
                     0{idx + 1}
                   </span>
-                  <span className="font-serif text-3xl sm:text-5xl md:text-6xl tracking-tight text-[#f4f4f2] transition-all duration-300 group-hover:text-[#d9b97a] group-hover:translate-x-2">
+                  <span className="font-serif text-2xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight text-[#f4f4f2] transition-all duration-300 group-hover:text-[#d9b97a] group-hover:translate-x-2">
                     {link.name}
                   </span>
                 </div>
-                <ArrowUpRight className="w-5 h-5 md:w-7 md:h-7 text-[#8a8a86] opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:text-[#d9b97a] group-hover:translate-x-1 group-hover:-translate-y-1" />
+                <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 md:w-7 md:h-7 text-[#8a8a86] opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:text-[#d9b97a] group-hover:translate-x-1 group-hover:-translate-y-1" />
               </Link>
             </li>
           ))}

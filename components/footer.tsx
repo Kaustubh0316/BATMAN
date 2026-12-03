@@ -24,7 +24,7 @@ export function Footer() {
   return (
     <footer
       data-studio-footer
-      className="relative border-t border-white/10 bg-[#050505] text-white pt-20 pb-12 px-6 sm:px-12 md:px-16"
+      className="relative border-t border-white/10 bg-[#050505] text-white pt-16 sm:pt-20 pb-12 px-4 sm:px-12 md:px-16 overflow-hidden w-full max-w-full"
     >
       <div className="max-w-7xl mx-auto">
         {/* Top 3-Column Editorial Studio Layout */}

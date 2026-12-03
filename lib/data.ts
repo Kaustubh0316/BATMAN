@@ -733,6 +733,8 @@ export const CERTIFICATES_CONTENT = {
   heading: "certifications.",
   subtitle:
     "Introductory coursework completed in generative AI fundamentals, prompt design, and foundational German language study.",
+  pdfUrl: "/certificates.pdf",
+  pdfLabel: "View All Certificates (PDF)",
 };
 
 export const CERTIFICATES: Certificate[] = [

@@ -49,8 +49,8 @@ export function useReversibleStage(reducedMotion: boolean) {
         }
       },
       {
-        threshold: 0.06,
-        rootMargin: "0px 0px -7% 0px",
+        threshold: 0.02,
+        rootMargin: "0px 0px 60px 0px",
       }
     );
 
@@ -63,7 +63,7 @@ export function useReversibleStage(reducedMotion: boolean) {
       },
       {
         threshold: 0,
-        rootMargin: "140px 0px 140px 0px",
+        rootMargin: "350px 0px 350px 0px",
       }
     );
 
@@ -134,7 +134,7 @@ export function SlideEyebrow({
  */
 export function SlideHeading({
   children,
-  delay = 190,
+  delay = 60,
   className = "",
 }: {
   children: ReactNode;
@@ -156,13 +156,14 @@ export function SlideHeading({
       return () => window.clearTimeout(resetId);
     }
 
+    const effectiveDelay = Math.min(delay, 90);
     const startTimer = window.setTimeout(() => {
       setTriggered(true);
-    }, delay);
+    }, effectiveDelay);
 
     const settleTimer = window.setTimeout(() => {
       setSettled(true);
-    }, delay + 840);
+    }, effectiveDelay + 520);
 
     return () => {
       window.clearTimeout(startTimer);
@@ -189,7 +190,7 @@ export function SlideHeading({
 /**
  * Global XPlace Slide-Change Stage Curtain
  * Pulses a sleek obsidian stage veil below the fixed Navbar (z-30 < z-40)
- * when crossing between major slides or jumping via navigation links.
+ * when jumping via navigation links.
  */
 export function SlideStageCurtain() {
   const reducedMotion = useReducedMotion();
@@ -198,7 +199,6 @@ export function SlideStageCurtain() {
   useEffect(() => {
     if (reducedMotion) return;
 
-    let activeSectionId = "";
     let lastPulseAt = 0;
     let fadeTimer: number | null = null;
 
@@ -224,50 +224,19 @@ export function SlideStageCurtain() {
       }, holdMs);
     };
 
-    // 1. Detect active slide changes as user scrolls across major sections
-    const sections = Array.from(
-      document.querySelectorAll<HTMLElement>("main > section[id]")
-    );
-
-    const handleScroll = () => {
-      const probeY = window.innerHeight * 0.42;
-      for (const sec of sections) {
-        const r = sec.getBoundingClientRect();
-        if (r.top <= probeY && r.bottom >= probeY) {
-          if (activeSectionId && activeSectionId !== sec.id) {
-            pulseVeil(0.46, 70);
-          }
-          activeSectionId = sec.id;
-          break;
-        }
-      }
-    };
-
-    // Initialize current section without pulsing on initial load
-    const initProbeY = window.innerHeight * 0.42;
-    for (const sec of sections) {
-      const r = sec.getBoundingClientRect();
-      if (r.top <= initProbeY && r.bottom >= initProbeY) {
-        activeSectionId = sec.id;
-        break;
-      }
-    }
-
-    // 2. Cinema curtain dissolve when clicking anchor links (#about, #projects, etc.)
+    // Cinema curtain dissolve when clicking anchor links (#about, #projects, etc.)
     const handleAnchorClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       const anchor = target?.closest?.('a[href^="#"]') as HTMLAnchorElement | null;
       if (!anchor) return;
       const hash = anchor.getAttribute("href");
       if (!hash || hash.length < 2) return;
-      pulseVeil(0.82, 120);
+      pulseVeil(0.7, 100);
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
     document.addEventListener("click", handleAnchorClick);
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
       document.removeEventListener("click", handleAnchorClick);
       if (fadeTimer !== null) {
         window.clearTimeout(fadeTimer);

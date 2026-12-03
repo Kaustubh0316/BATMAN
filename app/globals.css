@@ -31,13 +31,19 @@ html {
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  max-width: 100%;
+  width: 100%;
 }
 
 body {
   background-color: #050505;
   color: #f4f4f2;
   overflow-x: clip;
+  max-width: 100%;
+  width: 100%;
   min-height: 100vh;
+  position: relative;
 }
 
 /* Custom selection */
@@ -671,11 +677,11 @@ body {
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   transition:
-    -webkit-mask-position 800ms cubic-bezier(0.22, 1, 0.36, 1),
-    mask-position 800ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 680ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 280ms ease-out,
-    transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+    -webkit-mask-position 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    mask-position 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease-out,
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: mask-position, filter, opacity, transform;
 }
 

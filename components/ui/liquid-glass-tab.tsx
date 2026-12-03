@@ -55,7 +55,7 @@ export function LiquidGlassTab({
       onPointerEnter={updatePointerOptics}
       onPointerMove={updatePointerOptics}
       className={cn(
-        "liquid-glass-tab group h-full p-6 sm:p-7 md:p-8 flex flex-col justify-between select-none",
+        "liquid-glass-tab group h-full p-5 sm:p-7 md:p-8 flex flex-col justify-between select-none min-w-0 max-w-full overflow-hidden",
         className
       )}
     >
@@ -80,7 +80,7 @@ export function LiquidGlassTab({
       {/* 6. Control-Center Capsule Interior Content */}
       <div className="relative z-10 flex flex-col h-full">
         {/* Top Capsule Bar: Circular Icon Orb + Primary/Secondary Stack + Badge/Chevron */}
-        <div className="flex items-start sm:items-center justify-between gap-4">
+        <div className="flex flex-wrap items-start sm:items-center justify-between gap-3 sm:gap-4">
           <div className="flex items-center gap-4 min-w-0">
             <div className="liquid-glass-orb w-12 h-12 sm:w-14 sm:h-14 shrink-0 flex items-center justify-center">
               {icon}

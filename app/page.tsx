@@ -22,7 +22,7 @@ export default function Home() {
   const hasPhoto = fs.existsSync(photoPath);
 
   return (
-    <div className="relative min-h-screen bg-[#050505] text-[#f4f4f2] selection:bg-white/20 selection:text-white">
+    <div className="relative min-h-screen w-full max-w-full overflow-x-clip bg-[#050505] text-[#f4f4f2] selection:bg-white/20 selection:text-white">
       <CredTheme>
         {/* Global XPlace Slide-Change Stage Curtain */}
         <SlideStageCurtain />
@@ -31,7 +31,7 @@ export default function Home() {
         <Navbar />
 
         {/* Main Content Flow */}
-        <main className="flex flex-col w-full">
+        <main className="flex flex-col w-full max-w-full min-w-0 overflow-x-clip">
           <Hero />
           <Manifesto />
           <About hasPhoto={hasPhoto} />

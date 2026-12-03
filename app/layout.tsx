@@ -20,6 +20,7 @@ export const viewport: Viewport = {
   themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
+  maximumScale: 5,
 };
 
 export const metadata: Metadata = {
@@ -35,9 +36,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${dmSerif.variable} ${outfit.variable} dark scroll-smooth`}
+      className={`${dmSerif.variable} ${outfit.variable} dark scroll-smooth overflow-x-clip max-w-full`}
     >
-      <body className="bg-[#050505] text-[#f4f4f2] min-h-screen selection:bg-[#d9b97a]/30 selection:text-white">
+      <body className="bg-[#050505] text-[#f4f4f2] min-h-screen selection:bg-[#d9b97a]/30 selection:text-white overflow-x-clip max-w-full w-full">
         {children}
       </body>
     </html>

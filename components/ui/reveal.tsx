@@ -28,7 +28,7 @@ export function Reveal({
   children,
   className = "",
   delay = 0,
-  yOffset = 20,
+  yOffset = 14,
 }: RevealProps) {
   const [seen, setSeen] = useState(false);
   const [settled, setSettled] = useState(false);
@@ -46,6 +46,7 @@ export function Reveal({
     () => false
   );
 
+  const safeDelay = Math.min(delay, 160);
   const isVisible = seen || reducedMotion;
   const isSettled = settled || reducedMotion;
   const elementRef = useRef<HTMLDivElement | null>(null);
@@ -56,10 +57,10 @@ export function Reveal({
 
     const settleTimer = window.setTimeout(() => {
       setSettled(true);
-    }, delay + 760);
+    }, safeDelay + 420);
 
     return () => window.clearTimeout(settleTimer);
-  }, [seen, delay, reducedMotion]);
+  }, [seen, safeDelay, reducedMotion]);
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -74,8 +75,8 @@ export function Reveal({
         }
       },
       {
-        threshold: 0.05,
-        rootMargin: "0px 0px -6% 0px",
+        threshold: 0.02,
+        rootMargin: "0px 0px 80px 0px",
       }
     );
 
@@ -89,7 +90,7 @@ export function Reveal({
       },
       {
         threshold: 0,
-        rootMargin: "140px 0px 140px 0px",
+        rootMargin: "350px 0px 350px 0px",
       }
     );
 
@@ -109,12 +110,12 @@ export function Reveal({
         isSettled
           ? undefined
           : {
-              transitionDuration: "680ms",
-              transitionDelay: isVisible ? `${delay}ms` : "0ms",
+              transitionDuration: "380ms",
+              transitionDelay: isVisible ? `${safeDelay}ms` : "0ms",
               transform: isVisible
                 ? "translate3d(0, 0, 0)"
                 : `translate3d(0, ${yOffset}px, 0)`,
-              filter: isVisible ? "blur(0px)" : "blur(5px)",
+              filter: isVisible ? "blur(0px)" : "blur(3px)",
               opacity: isVisible ? 1 : 0,
             }
       }

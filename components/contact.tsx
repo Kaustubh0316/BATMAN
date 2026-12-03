@@ -20,10 +20,12 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="relative py-28 sm:py-36 px-6 sm:px-12 md:px-16 border-t border-white/[0.06] bg-[#050505] overflow-hidden"
+      className="relative py-20 sm:py-36 px-4 sm:px-12 md:px-16 border-t border-white/[0.06] bg-[#050505] overflow-hidden w-full max-w-full"
     >
       {/* Background Soft Light Dome */}
-      <div className="pointer-events-none absolute left-1/2 bottom-0 -translate-x-1/2 w-[600px] h-[350px] rounded-t-full bg-radial from-[#d9b97a]/15 via-[#d9b97a]/5 to-transparent blur-[100px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute left-1/2 bottom-0 -translate-x-1/2 w-[600px] h-[350px] rounded-t-full bg-radial from-[#d9b97a]/15 via-[#d9b97a]/5 to-transparent blur-[100px]" />
+      </div>
 
       <div className="max-w-5xl mx-auto text-center relative z-10">
         {/* Beat 1: Section Eyebrow */}
@@ -37,8 +39,8 @@ export function Contact() {
         </SlideEyebrow>
 
         {/* Beat 2: Left-to-Right Feathered Wipe Serif Heading */}
-        <SlideHeading delay={190}>
-          <h2 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-white tracking-[-0.03em] leading-[1.02] mb-8">
+        <SlideHeading delay={40}>
+          <h2 className="font-serif text-3xl sm:text-6xl md:text-7xl lg:text-8xl text-white tracking-[-0.03em] leading-[1.04] mb-8">
             {CONTACT_CONTENT.headingLine1}
             <br />
             {CONTACT_CONTENT.headingLine2}
@@ -46,14 +48,14 @@ export function Contact() {
         </SlideHeading>
 
         {/* Beat 3: Short Subtitle */}
-        <Reveal delay={350}>
+        <Reveal delay={60}>
           <p className="font-sans text-sm sm:text-base md:text-lg text-[#8a8a86] max-w-xl mx-auto font-light leading-relaxed mb-12">
             {CONTACT_CONTENT.subtitle}
           </p>
         </Reveal>
 
         {/* Public Email as Big Underlined Link + Copy Button */}
-        <Reveal delay={440}>
+        <Reveal delay={90}>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
             <a
               href={`mailto:${PERSONAL_INFO.email}`}
@@ -85,7 +87,7 @@ export function Contact() {
         </Reveal>
 
         {/* Social Links Row */}
-        <Reveal delay={530}>
+        <Reveal delay={120}>
           <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10 pt-10 border-t border-white/[0.06]">
             {PERSONAL_INFO.socials.map((social) => (
               <a

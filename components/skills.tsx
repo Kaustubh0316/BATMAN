@@ -56,16 +56,16 @@ function GalleryPanel({
 
   return (
     <article
-      className={`relative shrink-0 border-l border-white/15 flex flex-col justify-between select-none transition-opacity duration-500 ${
+      className={`relative shrink-0 border-l border-white/15 flex flex-col justify-between select-none transition-opacity duration-500 overflow-hidden ${
         isDesktopPinned
           ? "w-[74vw] lg:w-[56vw] xl:w-[48vw] pl-10 lg:pl-14 pr-12 lg:pr-20 py-2"
-          : "w-[86vw] sm:w-[72vw] snap-start pl-6 sm:pl-8 pr-6 py-4"
+          : "w-[82vw] sm:w-[72vw] max-w-[360px] sm:max-w-none snap-start pl-4 sm:pl-8 pr-4 sm:pr-6 py-4"
       } ${isDesktopPinned && !isActive ? "opacity-65 hover:opacity-100" : "opacity-100"}`}
     >
       {/* Giant Ghosted Parallax Numeral (No Card Box — Pure Open Stage) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-6 top-0 font-serif text-[130px] sm:text-[170px] lg:text-[210px] leading-[0.82] tracking-tighter text-white transition-transform duration-150 ease-out will-change-transform"
+        className="pointer-events-none absolute right-2 sm:right-6 top-0 font-serif text-[100px] sm:text-[170px] lg:text-[210px] leading-[0.82] tracking-tighter text-white transition-transform duration-150 ease-out will-change-transform"
         style={{
           opacity: isActive ? 0.07 : 0.03,
           transform: `translate3d(${parallaxX}px, 0, 0)`,
@@ -92,7 +92,7 @@ function GalleryPanel({
           </span>
         </div>
 
-        <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.06] mb-3">
+        <h3 className="font-serif text-2xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.06] mb-3">
           {category.title}
         </h3>
 
@@ -259,28 +259,29 @@ export function Skills() {
     <section
       id="skills"
       ref={sectionRef}
-      className={`relative border-t border-white/[0.06] bg-[#050505] ${
-        isDesktopPinned ? "h-[330vh]" : "py-24 sm:py-28"
+      className={`relative border-t border-white/[0.06] bg-[#050505] overflow-x-clip w-full max-w-full ${
+        isDesktopPinned ? "h-[330vh]" : "py-20 sm:py-28"
       }`}
     >
       <div
         className={
           isDesktopPinned
             ? "sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between pt-20 sm:pt-22 pb-6"
-            : "w-full"
+            : "w-full overflow-hidden"
         }
       >
         {/* Ambient Moving Light Horizon */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 -translate-y-1/2 w-[520px] h-[340px] rounded-full bg-[#d9b97a]/5 blur-[140px] transition-transform duration-300"
-          style={{
-            left: `${15 + progress * 55}%`,
-          }}
-        />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div
+            className="absolute top-1/2 -translate-y-1/2 w-[300px] sm:w-[520px] h-[200px] sm:h-[340px] rounded-full bg-[#d9b97a]/5 blur-[100px] sm:blur-[140px] transition-transform duration-300"
+            style={{
+              left: `${10 + progress * 45}%`,
+            }}
+          />
+        </div>
 
         {/* Top Section Masthead + Interactive Chapter Rail */}
-        <div className="max-w-7xl mx-auto w-full px-6 sm:px-12 md:px-16">
+        <div className="max-w-7xl mx-auto w-full px-4 sm:px-12 md:px-16">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-5 border-b border-white/[0.08]">
             <div>
               <SlideEyebrow>
@@ -291,14 +292,14 @@ export function Skills() {
                   <div className="h-[1px] w-12 bg-[#d9b97a]/30" />
                 </div>
               </SlideEyebrow>
-              <SlideHeading delay={190}>
-                <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl text-white tracking-tight">
+              <SlideHeading delay={40}>
+                <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl text-white tracking-tight">
                   {SKILLS_CONTENT.heading}
                 </h2>
               </SlideHeading>
             </div>
 
-            <Reveal delay={330}>
+            <Reveal delay={60}>
               <p className="text-xs sm:text-sm text-[#8a8a86] max-w-md font-light leading-relaxed">
                 {SKILLS_CONTENT.subtitle}
               </p>
@@ -306,7 +307,7 @@ export function Skills() {
           </div>
 
           {/* Interactive Chapter Selector Strip */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-4">
+          <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-2 pt-4">
             {SKILL_CATEGORIES.map((cat, idx) => {
               const isCurrent = activeIndex === idx;
               const num = String(idx + 1).padStart(2, "0");
@@ -367,7 +368,7 @@ export function Skills() {
           <div
             ref={mobileTrackRef}
             onScroll={handleMobileScroll}
-            className="mt-10 flex items-stretch overflow-x-auto snap-x snap-mandatory no-scrollbar px-6 sm:px-12 gap-6 pb-4"
+            className="mt-8 sm:mt-10 flex items-stretch overflow-x-auto snap-x snap-mandatory no-scrollbar px-4 sm:px-12 gap-4 sm:gap-6 pb-4 w-full max-w-full min-w-0"
           >
             {SKILL_CATEGORIES.map((category, index) => (
               <GalleryPanel
@@ -384,7 +385,7 @@ export function Skills() {
         )}
 
         {/* Bottom Horizontal Scrub Progress Bar */}
-        <div className="max-w-7xl mx-auto w-full px-6 sm:px-12 md:px-16 pt-4">
+        <div className="max-w-7xl mx-auto w-full px-4 sm:px-12 md:px-16 pt-4">
           <div className="flex items-center justify-between gap-6">
             <div className="flex items-center gap-3 text-[10px] font-sans uppercase tracking-[0.26em] text-[#8a8a86]">
               <span className="text-white font-semibold">

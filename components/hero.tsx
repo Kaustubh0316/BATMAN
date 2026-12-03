@@ -11,7 +11,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative min-h-screen w-full flex flex-col justify-between pt-24 sm:pt-28 pb-8 px-6 sm:px-10 md:px-14 lg:px-16 overflow-hidden bg-[#07080a]"
+      className="relative min-h-screen w-full max-w-full flex flex-col justify-between pt-20 sm:pt-28 pb-8 px-4 sm:px-10 md:px-14 lg:px-16 overflow-x-clip bg-[#07080a]"
     >
       {/* ==================================================================== */}
       {/* 1. BACKGROUND LAYERS: Architectural Grid + Luminous Radial Spotlight  */}
@@ -43,11 +43,11 @@ export function Hero() {
       {/* ==================================================================== */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-16 sm:top-20 md:top-24 z-10 flex items-center justify-center select-none"
+        className="pointer-events-none absolute inset-x-0 top-14 sm:top-20 md:top-24 z-10 flex items-center justify-center select-none overflow-hidden max-w-full"
       >
         <svg
           viewBox="0 0 1200 230"
-          className="w-full max-w-7xl h-auto px-4 opacity-90"
+          className="w-full max-w-7xl h-auto px-2 sm:px-4 opacity-90"
         >
           <defs>
             <linearGradient id="heroPortfolioFill" x1="0" y1="0" x2="0" y2="1">
@@ -105,21 +105,21 @@ export function Hero() {
           </SlideEyebrow>
 
           {/* Beat 2: Tall Condensed Uppercase Name (RAYHAN ADITYA style -> KAUSTUBH CHAMANKAR) */}
-          <SlideHeading delay={180}>
-            <h1 className="font-sans font-black uppercase tracking-[-0.035em] leading-[0.88] select-none text-white">
-              <span className="block text-5xl sm:text-7xl md:text-8xl lg:text-[88px] xl:text-[98px] text-white drop-shadow-[0_4px_30px_rgba(255,255,255,0.22)]">
+          <SlideHeading delay={40}>
+            <h1 className="font-sans font-black uppercase tracking-[-0.035em] leading-[0.9] select-none text-white break-words">
+              <span className="block text-4xl sm:text-6xl md:text-8xl lg:text-[88px] xl:text-[98px] text-white drop-shadow-[0_4px_30px_rgba(255,255,255,0.22)]">
                 {HERO_CONTENT.firstName}
               </span>
-              <span className="block text-5xl sm:text-7xl md:text-8xl lg:text-[88px] xl:text-[98px] text-[#e6ebf2]">
+              <span className="block text-4xl sm:text-6xl md:text-8xl lg:text-[88px] xl:text-[98px] text-[#e6ebf2]">
                 {HERO_CONTENT.lastName}
               </span>
             </h1>
           </SlideHeading>
 
           {/* Beat 3: Student Title & Concise Bio */}
-          <Reveal delay={340}>
-            <div className="mt-6 sm:mt-8 space-y-2.5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-md">
+          <Reveal delay={70}>
+            <div className="mt-5 sm:mt-8 space-y-2.5">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-md">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#d9b97a]" />
                 <span className="text-[10px] sm:text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-[#dce2ec]">
                   {PERSONAL_INFO.role}
@@ -132,11 +132,11 @@ export function Hero() {
           </Reveal>
 
           {/* Primary & Secondary Action Buttons */}
-          <Reveal delay={440}>
-            <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-3.5">
+          <Reveal delay={110}>
+            <div className="mt-6 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-3.5 w-full sm:w-auto">
               <Link
                 href={HERO_CONTENT.primaryButtonHref}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-white text-[#07080a] text-xs font-sans font-bold uppercase tracking-[0.22em] transition-all duration-300 hover:bg-[#e6e8ec] hover:shadow-[0_0_24px_rgba(255,255,255,0.3)] active:scale-[0.99]"
+                className="inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3 sm:py-3.5 bg-white text-[#07080a] text-xs font-sans font-bold uppercase tracking-[0.22em] transition-all duration-300 hover:bg-[#e6e8ec] hover:shadow-[0_0_24px_rgba(255,255,255,0.3)] active:scale-[0.99]"
               >
                 <span>{HERO_CONTENT.primaryButtonText}</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -144,7 +144,7 @@ export function Hero() {
 
               <Link
                 href={HERO_CONTENT.secondaryButtonHref}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 border border-white/25 bg-black/60 backdrop-blur-md text-white text-xs font-sans font-medium uppercase tracking-[0.22em] transition-all duration-300 hover:border-white/60 hover:bg-white/[0.08] active:scale-[0.99]"
+                className="inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3 sm:py-3.5 border border-white/25 bg-black/60 backdrop-blur-md text-white text-xs font-sans font-medium uppercase tracking-[0.22em] transition-all duration-300 hover:border-white/60 hover:bg-white/[0.08] active:scale-[0.99]"
               >
                 <span>{HERO_CONTENT.secondaryButtonText}</span>
               </Link>
@@ -155,7 +155,7 @@ export function Hero() {
         {/* RIGHT COLUMN: Circular Badge + Verified Social Links */}
         <div className="lg:col-span-5 flex flex-col items-start lg:items-end text-left lg:text-right space-y-6">
           {/* Circular Star Badge matching reference poster */}
-          <Reveal delay={380}>
+          <Reveal delay={90}>
             <div className="flex items-center lg:flex-row-reverse gap-3.5 p-3.5 sm:p-4.5 rounded-2xl border border-white/15 bg-black/50 backdrop-blur-md max-w-sm shadow-[0_12px_32px_rgba(0,0,0,0.6)]">
               <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-white/25 bg-white/[0.06] flex items-center justify-center shrink-0">
                 <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-[#d9b97a] animate-pulse" />
@@ -167,7 +167,7 @@ export function Hero() {
           </Reveal>
 
           {/* Verified Profile Links (GitHub, LinkedIn, Instagram) */}
-          <Reveal delay={480}>
+          <Reveal delay={130}>
             <div className="flex flex-wrap items-center lg:justify-end gap-2 sm:gap-2.5 text-[10px] sm:text-[11px] uppercase tracking-[0.2em]">
               <a
                 href={PERSONAL_INFO.github}
@@ -206,7 +206,7 @@ export function Hero() {
       {/* ==================================================================== */}
       {/* 4. BOTTOM BAR: Subtle Scroll Cue + Quick Institution Corner Card     */}
       {/* ==================================================================== */}
-      <div className="relative z-30 max-w-7xl mx-auto w-full flex items-end justify-between pt-4 border-t border-white/[0.08]">
+      <div className="relative z-30 max-w-7xl mx-auto w-full flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/[0.08]">
         {/* Bottom-Left: Subtle Scroll Cue */}
         <a
           href="#manifesto"

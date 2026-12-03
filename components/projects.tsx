@@ -243,12 +243,12 @@ export function Projects() {
           ? Math.min(vw * 0.55, 860)
           : vw >= 640
             ? vw * 0.68
-            : vw * 0.8;
-      const gap = Math.max(22, Math.min(46, vw * 0.032));
+            : Math.min(vw - 44, 380);
+      const gap = Math.max(16, Math.min(46, vw * 0.032));
 
       // Inscribed polygonal concave cylinder math:
       // Each slide sits tangent to an inner cylinder wrapping around the viewer
-      const stepAngle = vw >= 768 ? 0.48 : 0.42; // radians (~27.5 deg desktop)
+      const stepAngle = vw >= 768 ? 0.48 : 0.54; // radians
       const chord = slideW + gap;
       const radius = chord / (2 * Math.tan(stepAngle / 2));
 
@@ -515,7 +515,7 @@ export function Projects() {
       style={{
         height: `${runwayVh}vh`,
       }}
-      className="relative border-t border-white/[0.06] bg-transparent select-none"
+      className="relative border-t border-white/[0.06] bg-transparent select-none overflow-x-clip w-full max-w-full"
     >
       {/* Zero-size SVG Chromatic Aberration Filter + Concave Panoramic Lens ClipPath */}
       <svg
@@ -581,9 +581,9 @@ export function Projects() {
       </svg>
 
       {/* Sticky Full-Screen 3D Concave Panoramic Cinema Stage */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between pt-20 sm:pt-24 pb-7 bg-transparent">
+      <div className="sticky top-0 h-screen w-full max-w-full overflow-hidden flex flex-col justify-between pt-16 sm:pt-24 pb-5 sm:pb-7 bg-transparent">
         {/* Top Compact Masthead & Minimalist Category Filter Bar */}
-        <div className="relative z-30 max-w-7xl mx-auto w-full px-6 sm:px-12 md:px-16 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div className="relative z-30 max-w-7xl mx-auto w-full px-4 sm:px-12 md:px-16 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
             <SlideEyebrow>
               <div className="flex items-center gap-3 mb-1.5">
@@ -597,7 +597,7 @@ export function Projects() {
                 </span>
               </div>
             </SlideEyebrow>
-            <SlideHeading delay={190}>
+            <SlideHeading delay={40}>
               <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-white tracking-tight leading-none">
                 {PROJECTS_CONTENT.heading}
               </h2>
@@ -605,7 +605,7 @@ export function Projects() {
           </div>
 
           {/* Open Minimalist Category Tabs */}
-          <Reveal delay={330}>
+          <Reveal delay={60}>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
               {categories.map((category) => {
                 const isActive = activeCategory === category;
@@ -753,7 +753,7 @@ export function Projects() {
                           </div>
 
                           {/* Bold Editorial Widescreen Headline */}
-                          <h3 className="font-sans font-semibold text-2xl sm:text-3xl md:text-4xl lg:text-[42px] text-white tracking-[-0.025em] leading-[1.12] drop-shadow-[0_4px_24px_rgba(0,0,0,0.5)]">
+                          <h3 className="font-sans font-semibold text-xl sm:text-3xl md:text-4xl lg:text-[42px] text-white tracking-[-0.025em] leading-[1.14] drop-shadow-[0_4px_24px_rgba(0,0,0,0.5)]">
                             {project.title}
                           </h3>
 
@@ -984,10 +984,10 @@ export function Projects() {
           </div>
 
           {/* Floating Bottom Navigation Bar ("<- Project Title ->") + Bottom-Right "X" Close Button (00:00 -> 00:01) */}
-          <div className="fixed bottom-6 inset-x-0 z-50 px-6 flex items-center justify-center pointer-events-none">
+          <div className="fixed bottom-4 sm:bottom-6 inset-x-0 z-50 px-4 sm:px-6 flex items-center justify-center pointer-events-none">
             <div
               style={{ backgroundColor: "rgba(24, 26, 32, 0.88)" }}
-              className="pointer-events-auto flex items-center justify-between gap-6 px-5 py-3 rounded-xl border border-white/15 backdrop-blur-xl shadow-[0_16px_40px_rgba(0,0,0,0.7)] min-w-[260px] sm:min-w-[320px]"
+              className="pointer-events-auto flex items-center justify-between gap-3 sm:gap-6 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl border border-white/15 backdrop-blur-xl shadow-[0_16px_40px_rgba(0,0,0,0.7)] max-w-[calc(100vw-84px)] sm:max-w-none min-w-0"
             >
               <button
                 type="button"
@@ -1000,12 +1000,12 @@ export function Projects() {
                     scrollToSlide(selectedModalIndex - 1, false);
                   }
                 }}
-                className="text-white/75 hover:text-white disabled:opacity-25 disabled:pointer-events-none transition-colors"
+                className="text-white/75 hover:text-white disabled:opacity-25 disabled:pointer-events-none transition-colors shrink-0"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
 
-              <span className="text-xs sm:text-sm font-sans font-medium text-white truncate max-w-[200px]">
+              <span className="text-xs sm:text-sm font-sans font-medium text-white truncate max-w-[130px] sm:max-w-[200px]">
                 {getShortTitle(selectedProject.title)}
               </span>
 
@@ -1026,7 +1026,7 @@ export function Projects() {
                     scrollToSlide(selectedModalIndex + 1, false);
                   }
                 }}
-                className="text-white/75 hover:text-white disabled:opacity-25 disabled:pointer-events-none transition-colors"
+                className="text-white/75 hover:text-white disabled:opacity-25 disabled:pointer-events-none transition-colors shrink-0"
               >
                 <ArrowRight className="w-4 h-4" />
               </button>
@@ -1037,7 +1037,7 @@ export function Projects() {
               onClick={() => setSelectedProject(null)}
               aria-label={labels.closeDetailsAriaLabel}
               style={{ backgroundColor: "rgba(24, 26, 32, 0.9)" }}
-              className="pointer-events-auto fixed right-6 bottom-6 w-11 h-11 rounded-full border border-white/20 backdrop-blur-xl flex items-center justify-center text-white hover:scale-105 transition-transform shadow-[0_12px_30px_rgba(0,0,0,0.7)]"
+              className="pointer-events-auto fixed right-4 sm:right-6 bottom-4 sm:bottom-6 w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-white/20 backdrop-blur-xl flex items-center justify-center text-white hover:scale-105 transition-transform shadow-[0_12px_30px_rgba(0,0,0,0.7)]"
             >
               <X className="w-4 h-4" />
             </button>

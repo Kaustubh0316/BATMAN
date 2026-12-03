@@ -20,15 +20,21 @@ export function About({ hasPhoto = true }: AboutProps) {
   return (
     <section
       id="about"
+<<<<<<< Updated upstream
       className="relative pt-8 sm:pt-12 pb-24 sm:pb-32 px-6 sm:px-12 md:px-16 border-t border-white/[0.06] bg-[#050505]"
+=======
+      className="relative pt-6 sm:pt-10 pb-20 sm:pb-32 px-4 sm:px-12 md:px-16 border-t border-white/[0.06] bg-[#050505] overflow-hidden w-full max-w-full"
+>>>>>>> Stashed changes
     >
       {/* Background ambient lighting */}
-      <div className="pointer-events-none absolute left-0 top-1/3 w-96 h-96 rounded-full bg-[#d9b97a]/5 blur-[120px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -left-20 top-1/3 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-[#d9b97a]/5 blur-[100px] sm:blur-[120px]" />
+      </div>
 
       <div className="max-w-7xl mx-auto">
         {/* Beat 1: Section Eyebrow */}
         <SlideEyebrow>
-          <div className="flex items-center gap-3 mb-12">
+          <div className="flex items-center gap-3 mb-6 sm:mb-8">
             <span className="text-xs uppercase tracking-[0.3em] text-[#d9b97a] font-medium">
               {ABOUT_CONTENT.eyebrow}
             </span>
@@ -39,8 +45,8 @@ export function About({ hasPhoto = true }: AboutProps) {
         {/* 2-Column Grid: Photo Frame on Left, Narrative & Education on Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Architectural Photo Frame with Initials Fallback */}
-          <div className="lg:col-span-5 w-full max-w-md mx-auto lg:max-w-none">
-            <Reveal delay={320}>
+          <div className="lg:col-span-5 min-w-0 w-full max-w-sm sm:max-w-md mx-auto lg:max-w-none">
+            <Reveal delay={60}>
               <div className="relative group aspect-[4/5] rounded-2xl p-2 bg-gradient-to-b from-white/[0.08] via-white/[0.02] to-transparent border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-sm overflow-hidden">
                 {/* Corner accent notches */}
                 <div className="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-[#d9b97a] z-20" />
@@ -91,19 +97,19 @@ export function About({ hasPhoto = true }: AboutProps) {
           </div>
 
           {/* Right Column: Bio Narrative, Education Card & Current Interests */}
-          <div className="lg:col-span-7 flex flex-col justify-center">
-            <SlideHeading delay={190}>
+          <div className="lg:col-span-7 min-w-0 flex flex-col justify-center">
+            <SlideHeading delay={40}>
               <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-white tracking-tight leading-[1.1] mb-6">
                 {ABOUT_CONTENT.heading}
               </h2>
             </SlideHeading>
 
-            <Reveal delay={360}>
+            <Reveal delay={80}>
               <FlashlightText paragraphs={ABOUT_CONTENT.bioParagraphs} />
             </Reveal>
 
             {/* Education Block */}
-            <Reveal delay={450}>
+            <Reveal delay={120}>
               <div className="mt-8 p-6 rounded-2xl border border-white/[0.08] bg-[#090909]/80">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-8 h-8 rounded-lg bg-white/[0.03] border border-white/10 flex items-center justify-center text-[#d9b97a]">
@@ -124,7 +130,7 @@ export function About({ hasPhoto = true }: AboutProps) {
                     <span className="text-[10px] uppercase tracking-[0.2em] text-[#8a8a86] block mb-1">
                       {educationCard.institutionLabel}
                     </span>
-                    <span className="text-[#f4f4f2] font-medium">
+                    <span className="text-[#f4f4f2] font-medium break-words">
                       {educationCard.institutionValue}
                     </span>
                   </div>
@@ -165,7 +171,7 @@ export function About({ hasPhoto = true }: AboutProps) {
             </Reveal>
 
             {/* Current Interests */}
-            <Reveal delay={530}>
+            <Reveal delay={150}>
               <div className="mt-6 p-6 rounded-2xl border border-white/[0.08] bg-[#090909]/50">
                 <div className="flex items-center gap-2.5 mb-3">
                   <Compass className="w-4 h-4 text-[#d9b97a]" />

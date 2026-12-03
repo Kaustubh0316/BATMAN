@@ -185,12 +185,12 @@ export function Research() {
   const [enableCarouselTransition, setEnableCarouselTransition] =
     useState(true);
   const [carouselMetrics, setCarouselMetrics] = useState({
-    anchorLeft: 48,
-    leadW: 380,
-    dossierW: 660,
-    innerGap: 20,
-    pairGap: 20,
-    isMobileStack: false,
+    anchorLeft: 16,
+    leadW: 300,
+    dossierW: 300,
+    innerGap: 0,
+    pairGap: 16,
+    isMobileStack: true,
   });
 
   const [cursorBadge, setCursorBadge] = useState({
@@ -241,20 +241,20 @@ export function Research() {
       const vw = window.innerWidth;
       const anchorEl = dossierAnchorRef.current;
       const anchorLeft = anchorEl
-        ? Math.max(20, Math.round(anchorEl.getBoundingClientRect().left))
-        : 48;
+        ? Math.max(16, Math.round(anchorEl.getBoundingClientRect().left))
+        : 16;
       const containerW = anchorEl
         ? Math.round(anchorEl.getBoundingClientRect().width)
-        : Math.min(1152, vw - 48);
+        : Math.min(1152, vw - 32);
 
       if (vw < 860) {
-        const cardW = Math.min(containerW, Math.round(vw * 0.86));
+        const cardW = Math.min(containerW, Math.round(vw * 0.88));
         setCarouselMetrics({
           anchorLeft,
           leadW: cardW,
           dossierW: cardW,
           innerGap: 0,
-          pairGap: 16,
+          pairGap: 14,
           isMobileStack: true,
         });
       } else {
@@ -290,8 +290,9 @@ export function Research() {
     (wheelPos: number) => {
       const vw = typeof window !== "undefined" ? window.innerWidth : 1280;
       const isDesktop = vw >= 768;
-      const rx = isDesktop ? 358 : 254;
-      const ry = isDesktop ? 294 : 238;
+      const isSmallMobile = vw < 480;
+      const rx = isDesktop ? 358 : isSmallMobile ? Math.min(145, Math.round(vw * 0.36)) : 200;
+      const ry = isDesktop ? 294 : isSmallMobile ? 180 : 220;
       const tiltBoost = isDesktop ? 26 : 28;
 
       for (let i = 0; i < count; i++) {
@@ -658,7 +659,7 @@ export function Research() {
       {/* ==================================================================== */}
       {/* PART 1: ZERO-OVERLAP 3D PLAYING-CARD WHEEL STAGE                     */}
       {/* ==================================================================== */}
-      <div className="max-w-6xl mx-auto px-6 sm:px-12 md:px-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-12 md:px-16">
         <div className="text-center max-w-3xl mx-auto">
           <SlideEyebrow>
             <div className="inline-flex items-center gap-2.5 mb-5">
@@ -668,8 +669,8 @@ export function Research() {
             </div>
           </SlideEyebrow>
 
-          <SlideHeading delay={190}>
-            <h2 className="font-sans font-medium text-2xl sm:text-4xl md:text-[44px] tracking-[-0.025em] leading-[1.18] select-none">
+          <SlideHeading delay={40}>
+            <h2 className="font-sans font-medium text-xl sm:text-4xl md:text-[44px] tracking-[-0.025em] leading-[1.2] select-none">
               <span style={{ color: "rgba(255, 255, 255, 0.38)" }}>
                 {RESEARCH_CONTENT.headlineLead}
               </span>
@@ -703,7 +704,7 @@ export function Research() {
           </SlideHeading>
 
           {/* Deck Controls Dock: [<- BACK] [1] [2] [3] [NEXT ->] [STATUS / HOLD] */}
-          <Reveal delay={330}>
+          <Reveal delay={60}>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5">
               {/* Back / Previous Deck Button */}
               <button
@@ -823,7 +824,7 @@ export function Research() {
         </div>
 
         {/* 3-Card Circular Wheel: Right card tilted left (-37.5°), Left card tilted right (+37.5°), Zero Overlap */}
-        <Reveal delay={420}>
+        <Reveal delay={80}>
           <div
             ref={stageRef}
             onPointerDown={handlePointerDown}
@@ -844,7 +845,7 @@ export function Research() {
               }
               setCursorBadge((prev) => ({ ...prev, visible: false }));
             }}
-            className="relative mt-8 sm:mt-10 h-[790px] md:h-[970px] w-full select-none cursor-grab active:cursor-grabbing touch-pan-y"
+            className="relative mt-6 sm:mt-10 h-[580px] xs:h-[680px] sm:h-[790px] md:h-[970px] w-full select-none cursor-grab active:cursor-grabbing touch-pan-y overflow-hidden max-w-full"
           >
             {cursorBadge.visible && (
               <div
@@ -892,7 +893,7 @@ export function Research() {
                     top: "12px",
                     perspective: "1100px",
                   }}
-                  className="absolute w-[288px] sm:w-[344px] h-[396px] sm:h-[456px] will-change-transform"
+                  className="absolute w-[240px] xs:w-[276px] sm:w-[344px] h-[340px] xs:h-[390px] sm:h-[456px] will-change-transform"
                 >
                   <div
                     ref={(el) => {
@@ -1029,11 +1030,11 @@ export function Research() {
         {/* Alignment Reference Container + Stacked Uppercase Heading + Circular (<-) (->) Controls */}
         <div
           ref={dossierAnchorRef}
-          className="max-w-6xl mx-auto px-6 sm:px-12 md:px-16 mb-10 sm:mb-12"
+          className="max-w-6xl mx-auto px-4 sm:px-12 md:px-16 mb-10 sm:mb-12"
         >
           <div className="flex items-end justify-between gap-6">
             <div>
-              <SlideHeading delay={140}>
+              <SlideHeading delay={40}>
                 <h3 className="font-sans font-bold uppercase text-2xl sm:text-4xl md:text-[42px] text-white tracking-[-0.03em] leading-[1.04]">
                   {RESEARCH_CONTENT.dossierHeadingLine1}
                   <br />
@@ -1283,7 +1284,7 @@ export function Research() {
 
         {/* Focus Areas Under Exploration Footer Strip */}
         <div className="max-w-6xl mx-auto px-6 sm:px-12 md:px-16 mt-12 pt-8 border-t border-white/[0.08]">
-          <Reveal delay={200}>
+          <Reveal delay={60}>
             <div className="flex items-center gap-2.5 mb-3.5">
               <FlaskConical className="w-4 h-4 text-[#d9b97a]" />
               <span className="text-[10px] uppercase tracking-[0.24em] text-[#d9b97a] font-medium">

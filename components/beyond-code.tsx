@@ -28,19 +28,19 @@ export function BeyondCode() {
   return (
     <section
       id="beyond"
-      className="relative py-24 sm:py-32 px-6 sm:px-12 md:px-16 border-t border-white/[0.06] bg-[#050505]"
+      className="relative py-20 sm:py-32 px-4 sm:px-12 md:px-16 border-t border-white/[0.06] bg-[#050505] overflow-hidden w-full max-w-full"
     >
       {/* Subtle Silver Refractive Ambient Light Pools Behind Liquid Glass */}
-      <div
-        className="pointer-events-none absolute left-1/3 top-1/3 -translate-y-1/2 w-[460px] h-[460px] rounded-full blur-[145px]"
-        style={{ background: "rgba(210, 220, 236, 0.08)" }}
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute right-1/4 bottom-1/5 w-96 h-96 rounded-full blur-[135px]"
-        style={{ background: "rgba(182, 196, 218, 0.07)" }}
-        aria-hidden="true"
-      />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          className="absolute left-1/3 top-1/3 -translate-y-1/2 w-[460px] h-[460px] rounded-full blur-[145px]"
+          style={{ background: "rgba(210, 220, 236, 0.08)" }}
+        />
+        <div
+          className="absolute right-1/4 bottom-1/5 w-96 h-96 rounded-full blur-[135px]"
+          style={{ background: "rgba(182, 196, 218, 0.07)" }}
+        />
+      </div>
 
       <div className="relative z-10 max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
@@ -53,14 +53,14 @@ export function BeyondCode() {
                 <div className="h-[1px] w-12 bg-[#d9b97a]/30" />
               </div>
             </SlideEyebrow>
-            <SlideHeading delay={190}>
+            <SlideHeading delay={40}>
               <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl text-white tracking-tight">
                 {EXPERIENCE_CONTENT.heading}
               </h2>
             </SlideHeading>
           </div>
 
-          <Reveal delay={330}>
+          <Reveal delay={60}>
             <p className="text-sm text-[#8a8a86] max-w-md font-light leading-relaxed">
               {EXPERIENCE_CONTENT.subtitle}
             </p>
@@ -80,8 +80,8 @@ export function BeyondCode() {
             return (
               <Reveal
                 key={item.id}
-                delay={360 + index * 80}
-                className={`h-full ${spanClass}`}
+                delay={60 + index * 30}
+                className={`h-full min-w-0 ${spanClass}`}
               >
                 <LiquidGlassTab
                   icon={getExperienceIcon(item.id)}
