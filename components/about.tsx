@@ -20,11 +20,7 @@ export function About({ hasPhoto = true }: AboutProps) {
   return (
     <section
       id="about"
-<<<<<<< Updated upstream
-      className="relative pt-8 sm:pt-12 pb-24 sm:pb-32 px-6 sm:px-12 md:px-16 border-t border-white/[0.06] bg-[#050505]"
-=======
       className="relative pt-6 sm:pt-10 pb-20 sm:pb-32 px-4 sm:px-12 md:px-16 border-t border-white/[0.06] bg-[#050505] overflow-hidden w-full max-w-full"
->>>>>>> Stashed changes
     >
       {/* Background ambient lighting */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
