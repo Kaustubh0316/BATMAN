@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { ArrowUpRight, Copy, Check } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { SlideEyebrow, SlideHeading } from "@/components/ui/slide-transition";
+import { FluidType } from "@/components/ui/fluid-type";
 import { CONTACT_CONTENT, PERSONAL_INFO } from "@/lib/data";
 
 export function Contact() {
@@ -38,12 +39,24 @@ export function Contact() {
           </div>
         </SlideEyebrow>
 
-        {/* Beat 2: Left-to-Right Feathered Wipe Serif Heading */}
+        {/* Beat 2: Interactive Liquid-Glass Typographic Centerpiece */}
+        <div className="relative w-full h-[170px] sm:h-[240px] md:h-[290px] mb-6">
+          <FluidType
+            lines={["LET'S", "CONNECT"]}
+            colors={["#1f242d", "#e1e4e8", "#7d6435", "#d9b97a"]}
+            outline="rgba(201, 206, 214, 0.28)"
+            spill={0.14}
+            linger={1.1}
+            swirl={1}
+            aberration={42}
+            className="font-sans font-black tracking-[-0.04em]"
+          />
+        </div>
+
+        {/* Beat 2b: Left-to-Right Feathered Wipe Serif Heading */}
         <SlideHeading delay={40}>
-          <h2 className="font-serif text-3xl sm:text-6xl md:text-7xl lg:text-8xl text-white tracking-[-0.03em] leading-[1.04] mb-8">
-            {CONTACT_CONTENT.headingLine1}
-            <br />
-            {CONTACT_CONTENT.headingLine2}
+          <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl text-white tracking-[-0.03em] leading-[1.06] mb-6">
+            {CONTACT_CONTENT.headingLine1} {CONTACT_CONTENT.headingLine2}
           </h2>
         </SlideHeading>
 

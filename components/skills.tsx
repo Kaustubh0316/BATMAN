@@ -4,7 +4,61 @@ import React, { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { Code2, Brain, Sparkles, Compass, ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { SlideEyebrow, SlideHeading } from "@/components/ui/slide-transition";
-import { SKILLS_CONTENT, SKILL_CATEGORIES, SkillCategory } from "@/lib/data";
+import {
+  EditorialColumnShowcase,
+  type ShowcaseSection,
+} from "@/components/ui/editorial-column-showcase";
+import {
+  SKILLS_CONTENT,
+  SKILL_CATEGORIES,
+  SITE_METADATA,
+  SkillCategory,
+} from "@/lib/data";
+
+const SHOWCASE_IMAGES: Array<{ bg: string; thumb: string; pos?: string }> = [
+  {
+    bg: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&q=80",
+    thumb:
+      "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=800&q=80",
+    pos: "center center",
+  },
+  {
+    bg: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1600&q=80",
+    thumb:
+      "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80",
+    pos: "center center",
+  },
+  {
+    bg: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=80",
+    thumb:
+      "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80",
+    pos: "center center",
+  },
+  {
+    bg: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80",
+    thumb:
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
+    pos: "center center",
+  },
+];
+
+const SKILL_SHOWCASE_SECTIONS: ShowcaseSection[] = SKILL_CATEGORIES.map(
+  (cat, idx) => {
+    const words = cat.title.split(" ");
+    const labelTop = words[0]?.toUpperCase() ?? "CHAPTER";
+    const labelBottom = words.slice(1).join(" ").toUpperCase() || cat.subtitle.toUpperCase();
+    const img = SHOWCASE_IMAGES[idx % SHOWCASE_IMAGES.length];
+    return {
+      id: cat.id,
+      labelTop,
+      labelBottom,
+      description: cat.description,
+      backgroundImage: img.bg,
+      thumbnailImage: img.thumb,
+      objectPosition: img.pos,
+    };
+  }
+);
 
 const iconMap = {
   Code2: Code2,
@@ -138,7 +192,7 @@ export function Skills() {
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)", false);
   const isDesktopPinned = isDesktop && !reducedMotion;
 
-  const sectionRef = useRef<HTMLElement | null>(null);
+  const sectionRef = useRef<HTMLDivElement | null>(null);
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const mobileTrackRef = useRef<HTMLDivElement | null>(null);
@@ -258,11 +312,14 @@ export function Skills() {
   return (
     <section
       id="skills"
-      ref={sectionRef}
-      className={`relative border-t border-white/[0.06] bg-[#050505] overflow-x-clip w-full max-w-full ${
-        isDesktopPinned ? "h-[330vh]" : "py-20 sm:py-28"
-      }`}
+      className="relative border-t border-white/[0.06] bg-[#050505] overflow-x-clip w-full max-w-full"
     >
+      <div
+        ref={sectionRef}
+        className={`relative w-full max-w-full ${
+          isDesktopPinned ? "h-[330vh]" : "py-20 sm:py-28"
+        }`}
+      >
       <div
         className={
           isDesktopPinned
@@ -413,6 +470,26 @@ export function Skills() {
               <ArrowRight className="w-3 h-3 text-[#d9b97a]" />
             </div>
           </div>
+        </div>
+      </div>
+      </div>
+
+      {/* Architectural 4-Column Interactive Skill Overview */}
+      <div className="border-t border-white/[0.06] bg-[#050505] px-4 sm:px-12 md:px-16 py-16 sm:py-24">
+        <div className="max-w-7xl mx-auto">
+          <EditorialColumnShowcase
+            brandName={SITE_METADATA.logoText}
+            taglineTop="B.Tech CSE"
+            taglineBottom="First Year"
+            headlineTop="EXPLORING AI"
+            headlineBottom="RESEARCH & CODE"
+            ctaLabel="EXPLORE CHAPTER"
+            scrollHintLabel="Next domain"
+            sections={SKILL_SHOWCASE_SECTIONS}
+            showCustomCursor={true}
+            theme="dark"
+            className="rounded-2xl border border-white/10 shadow-[0_24px_64px_rgba(0,0,0,0.7)]"
+          />
         </div>
       </div>
     </section>
